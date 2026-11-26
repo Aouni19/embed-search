@@ -32,14 +32,14 @@ No cloud APIs, no external vector database servers, and no data leaves your mach
 
 ```mermaid
 flowchart LR
-    A["Local Folders\n(PDF, MD, TXT, Code)"] --> B["Crawler & Extractor\n(SHA-256 + mtime + Dedupe)"]
-    B --> C["Paragraph-Aware Chunker\n(Overlap + Noise Filter)"]
-    C --> D["EmbeddingGemma 2\n(270M Text Backbone + MRL)"]
-    D --> E["Atomic Local Index\nvectors.npy + metadata.sqlite + manifest.json"]
-    Q["Natural-Language Query\n(100+ Languages)"] --> D
-    E --> F["Exact Cosine Similarity\n(Dot Product on L2 Vectors)"]
+    A["Local Folders<br/>PDF, MD, TXT, Code"] --> B["Crawler & Extractor<br/>SHA-256, mtime, Dedupe"]
+    B --> C["Paragraph-Aware Chunker<br/>Overlap & Noise Filter"]
+    C --> D["EmbeddingGemma 2<br/>270M Text Backbone & MRL"]
+    D --> E["Atomic Local Index<br/>vectors.npy + metadata.sqlite"]
+    Q["Natural-Language Query<br/>100+ Languages"] --> D
+    E --> F["Exact Cosine Similarity<br/>Normalized Dot Product"]
     D --> F
-    F --> G["Ranked Results\n(CLI / Interactive / JSON / Python API)"]
+    F --> G["Ranked Results<br/>CLI, Interactive, JSON, Python API"]
 ```
 
 ---
